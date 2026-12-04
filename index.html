@@ -4,118 +4,285 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b12">
-
-<title>KYRPTRR | Browser</title>
+<meta name="theme-color" content="#100607">
+<title>KYRPTRR | Gaming Browser</title>
 
 <style>
+:root {
+  --bg: #090506;
+  --panel: #16090c;
+  --panel2: #200c11;
+  --red: #ff263f;
+  --red2: #a90020;
+  --text: #fff1f2;
+  --muted: #a88d93;
+  --border: #51202a;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background: #090b12;
-  color: #f4f3ff;
-  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% -20%, #4b101d 0%, transparent 48%),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
 }
 
 header {
-  height: 65px;
+  height: 76px;
   display: flex;
   align-items: center;
-  padding: 0 20px;
-  background: #101525;
-  border-bottom: 1px solid #293148;
+  justify-content: space-between;
+  padding: 0 5%;
+  background: rgba(15, 5, 8, .96);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 5px 30px #0008;
 }
 
 .logo {
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: 2px;
+  font-size: 25px;
+  font-weight: 1000;
+  letter-spacing: 3px;
 }
 
 .logo span {
-  color: #8877ff;
+  color: var(--red);
+  text-shadow: 0 0 15px #ff263f99;
+}
+
+.header-label {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 main {
   width: 94%;
-  max-width: 1200px;
-  margin: 30px auto;
+  max-width: 1550px;
+  margin: 35px auto;
 }
 
-h1 {
-  text-align: center;
-  font-size: 38px;
-  margin-bottom: 8px;
-}
-
-.subtitle {
-  text-align: center;
-  color: #929bb3;
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
   margin-bottom: 25px;
 }
 
-.search-area,
-.search-box {
-  background: #141a29;
-  border: 1px solid #303851;
-  border-radius: 15px;
-  padding: 15px;
-  margin-bottom: 20px;
+.hero h1 {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 1000;
+  letter-spacing: -2px;
 }
 
-.toolbar {
+.hero h1 span {
+  color: var(--red);
+  text-shadow: 0 0 25px #ff263f66;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+.status {
+  color: #ff6678;
+  font-size: 11px;
+  letter-spacing: 2px;
+  border: 1px solid #752333;
+  padding: 9px 13px;
+  border-radius: 7px;
+  background: #240b11;
+  white-space: nowrap;
+}
+
+.search-area {
+  background: linear-gradient(135deg, #1c0b10, #11080a);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 30px #0005;
+}
+
+.search-label {
+  color: #ff6678;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.search-area .gsc-control-cse {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.search-area .gsc-input-box {
+  background: #0b0709 !important;
+  border: 1px solid #65202d !important;
+  border-radius: 8px !important;
+  height: 40px !important;
+}
+
+.search-area input.gsc-input {
+  color: white !important;
+}
+
+.search-area .gsc-search-button-v2 {
+  background: var(--red) !important;
+  border-color: var(--red) !important;
+  border-radius: 8px !important;
+  height: 40px !important;
+}
+
+.search-area .gsc-results-wrapper-overlay,
+.search-area .gsc-results-wrapper-visible {
+  color: #111 !important;
+}
+
+.workspace {
+  background: linear-gradient(145deg, #1a090d, #100709);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 15px 50px #0008;
+}
+
+.workspace-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.section-name {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #ff7180;
+}
+
+.controls {
   display: flex;
   gap: 8px;
-  margin-bottom: 12px;
+  align-items: center;
   flex-wrap: wrap;
 }
 
 button {
-  background: #202941;
-  color: white;
-  border: 1px solid #35405d;
-  border-radius: 9px;
+  background: #260e14;
+  border: 1px solid #632331;
+  color: #ffe8eb;
   padding: 11px 15px;
-  cursor: pointer;
+  border-radius: 8px;
+  font-size: 12px;
   font-weight: bold;
+  cursor: pointer;
+  transition: .18s ease;
 }
 
 button:hover {
-  background: #8877ff;
+  background: #681326;
+  border-color: var(--red);
+  box-shadow: 0 0 15px #ff263f44;
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: scale(.97);
 }
 
 #address {
   flex: 1;
-  min-width: 180px;
-  background: #0b1020;
-  border: 1px solid #35405d;
+  min-width: 220px;
+  background: #0b0709;
+  border: 1px solid #632331;
+  border-radius: 8px;
+  padding: 12px 14px;
   color: white;
-  border-radius: 9px;
-  padding: 12px;
+  outline: none;
+  font-size: 13px;
+}
+
+#address:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 12px #ff263f33;
 }
 
 #open {
-  background: #8877ff;
+  background: linear-gradient(135deg, #ff263f, #a90020);
   border: none;
+  color: white;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
 #cloudmoon {
-  border-color: #36a8ff;
+  background: #260e14;
+  border-color: #ff263f;
 }
 
 #fullscreen {
-  border-color: #8877ff;
+  background: linear-gradient(135deg, #8d1028, #4d0a19);
+  border-color: #ff5267;
+}
+
+.browser-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0b0709;
+  border: 1px solid #38151d;
+  border-bottom: none;
+  padding: 11px 15px;
+  border-radius: 10px 10px 0 0;
+}
+
+.browser-heading strong {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #ff7180;
+}
+
+.browser-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff263f;
+}
+
+.dot:nth-child(2) {
+  background: #a90020;
+}
+
+.dot:nth-child(3) {
+  background: #632331;
 }
 
 .browser {
-  height: 70vh;
-  min-height: 400px;
-  background: white;
-  border: 1px solid #303851;
-  border-radius: 13px;
+  height: 76vh;
+  min-height: 480px;
+  background: #fff;
+  border: 1px solid #632331;
+  border-radius: 0 0 10px 10px;
   overflow: hidden;
 }
 
@@ -123,45 +290,76 @@ button:hover {
   width: 100%;
   height: 100%;
   min-height: 0;
-  border: none;
+  border: 0;
   border-radius: 0;
   background: white;
 }
 
+.browser:fullscreen iframe {
+  width: 100%;
+  height: 100%;
+}
+
 iframe {
+  display: block;
   width: 100%;
   height: 100%;
   border: 0;
-  display: block;
   background: white;
 }
 
 .note {
-  color: #929bb3;
-  font-size: 13px;
+  color: #a88d93;
   text-align: center;
-  margin-top: 15px;
-  line-height: 1.5;
+  font-size: 12px;
+  margin: 14px 0 0;
 }
 
 footer {
-  text-align: center;
+  border-top: 1px solid #35141c;
+  margin-top: 40px;
   padding: 25px;
-  color: #65708a;
-  font-size: 12px;
+  text-align: center;
+  color: #765b62;
+  font-size: 11px;
+  letter-spacing: 2px;
 }
 
-@media(max-width: 600px) {
-  h1 {
-    font-size: 30px;
+@media(max-width: 750px) {
+  header {
+    height: 65px;
+    padding: 0 4%;
+  }
+
+  .header-label {
+    display: none;
+  }
+
+  main {
+    margin: 24px auto;
+  }
+
+  .hero {
+    display: block;
+  }
+
+  .status {
+    display: inline-block;
+    margin-top: 15px;
+  }
+
+  .controls {
+    width: 100%;
+  }
+
+  #address {
+    min-width: 100%;
+    order: -1;
   }
 
   .browser {
     height: 65vh;
-  }
-
-  button {
-    padding: 10px 12px;
+    min-height: 350px;
   }
 }
 </style>
@@ -171,74 +369,83 @@ footer {
 
 <header>
   <div class="logo">K<span>YR</span>PTRR</div>
+  <div class="header-label">YOUR GAMING SPACE</div>
 </header>
 
 <main>
 
-<h1>KYRPTRR <span style="color:#8877ff">Browser</span></h1>
+  <section class="hero">
+    <div>
+      <h1>KYRPTRR <span>Browser</span></h1>
+      <p class="subtitle">
+        One place. Your games. Your browser.
+      </p>
+    </div>
 
-<p class="subtitle">
-Search anything. Browse from one place.
-</p>
+    <div class="status">● SYSTEM READY</div>
+  </section>
 
-<div class="search-area">
-  <div class="gcse-search"></div>
-</div>
+  <section class="search-area">
+    <div class="search-label">SEARCH THE WEB</div>
+    <div class="gcse-search"></div>
+  </section>
 
-<div class="search-box">
+  <section class="workspace">
 
-  <div class="toolbar">
+    <div class="workspace-top">
+      <div class="section-name">BROWSER CONTROL CENTER</div>
+    </div>
 
-    <button onclick="goBack()" title="Back">←</button>
+    <div class="controls">
+      <button onclick="goBack()" title="Back">←</button>
+      <button onclick="goForward()" title="Forward">→</button>
+      <button onclick="reloadPage()" title="Reload">↻</button>
 
-    <button onclick="goForward()" title="Forward">→</button>
+      <input
+        id="address"
+        type="text"
+        placeholder="Enter a website address..."
+        onkeydown="if(event.key==='Enter')openSite()"
+      >
 
-    <button onclick="reloadPage()" title="Reload">↻</button>
+      <button id="open" onclick="openSite()">OPEN ↗</button>
+      <button id="cloudmoon" onclick="openCloudMoon()">CLOUDMOON</button>
+      <button id="fullscreen" onclick="toggleFullscreen()">⛶ FULLSCREEN</button>
+      <button onclick="showHome()">HOME</button>
+    </div>
 
-    <input
-      id="address"
-      type="text"
-      placeholder="Enter a website address..."
-      onkeydown="if(event.key==='Enter')openSite()"
-    >
+    <div class="browser-heading">
+      <strong>GAMEPLAY VIEWER</strong>
+      <div class="browser-dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
 
-    <button id="open" onclick="openSite()">OPEN</button>
+    <div class="browser" id="browser">
+      <iframe
+        id="viewer"
+        title="KYRPTRR gameplay viewer"
+        src="about:blank"
+        allow="fullscreen; autoplay; gamepad"
+        allowfullscreen
+      ></iframe>
+    </div>
 
-    <button id="cloudmoon" onclick="openCloudMoon()">
-      CLOUDMOON
-    </button>
+    <p class="note">
+      Fullscreen expands the gameplay viewer only.
+      Some websites may block embedded viewing.
+    </p>
 
-    <button id="fullscreen" onclick="toggleFullscreen()">
-      ⛶ FULLSCREEN
-    </button>
+  </section>
 
-    <button onclick="showHome()">HOME</button>
-
-  </div>
-
-  <div class="browser" id="browser">
-    <iframe
-      id="viewer"
-      title="KYRPTRR browser"
-      src="about:blank"
-      allow="fullscreen; autoplay; gamepad"
-      allowfullscreen
-    ></iframe>
-  </div>
-
-  <p class="note">
-    Fullscreen expands only the viewing area.
-    Some websites may block embedded viewing.
-  </p>
-
-</div>
 </main>
 
 <footer>
-KYRPTRR © 2026 · YOUR SEARCH SPACE
+  KYRPTRR © 2026 · YOUR GAMING SPACE
 </footer>
 
-<!-- GOOGLE PROGRAMMABLE SEARCH -->
 <script async src="https://cse.google.com/cse.js?cx=1373801cfe4314570"></script>
 
 <script>
