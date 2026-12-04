@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -94,8 +95,8 @@ button:hover { background:#8877ff; }
   font-weight:bold;
 }
 
-#proxy { border-color:#8877ff; }
 #cloudmoon { border-color:#36a8ff; }
+#nowgg { border-color:#8877ff; }
 
 .browser {
   height:70vh;
@@ -165,8 +166,8 @@ footer {
     >
 
     <button id="open" onclick="openSite()">OPEN</button>
-    <button id="proxy" onclick="openProxy()">CROXYPROXY</button>
     <button id="cloudmoon" onclick="openCloudMoon()">CLOUDMOON</button>
+    <button id="nowgg" onclick="openNowGG()">NOW.GG</button>
     <button onclick="showHome()">HOME</button>
   </div>
 
@@ -191,7 +192,7 @@ footer {
 <footer>KYRPTRR © 2026 · YOUR SEARCH SPACE</footer>
 
 <!-- YOUR NEW GOOGLE SEARCH ENGINE -->
-<script async src="https://cse.google.com/cse.js?cx=00f12230b24cc40c2"></script>
+<script async src="https://cse.google.com/cse.js?cx=1373801cfe4314570"></script>
 
 <script>
 const viewer = document.getElementById("viewer");
@@ -235,12 +236,12 @@ function loadPage(url) {
   viewer.src = url;
 }
 
-function openProxy() {
-  navigate("https://www.croxyproxy.com/");
-}
-
 function openCloudMoon() {
   navigate("https://web.cloudmoonapp.com/");
+}
+
+function openNowGG() {
+  navigate("https://now.gg/");
 }
 
 function goBack() {
